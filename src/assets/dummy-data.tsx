@@ -1,111 +1,120 @@
-import { UploadIcon, VideoIcon, ZapIcon } from 'lucide-react';
+import { UploadIcon, VideoIcon, ZapIcon } from "lucide-react";
 
 export const featuresData = [
-    {
-        icon: <UploadIcon className="w-6 h-6" />,
-        title: 'Discovery & Planning',
-        desc: 'We understand your goals, audience and challenges to craft a clear, actionable strategy.'
-    },
-    {
-        icon: <ZapIcon className="w-6 h-6" />,
-        title: 'Design & Development',
-        desc: 'High-quality design and scalable development focused on performance and usability.'
-    },
-    {
-        icon: <VideoIcon className="w-6 h-6" />,
-        title: 'Launch & Growth',
-        desc: 'We launch, optimize and continuously improve to drive measurable business growth.'
-    }
+  {
+    icon: <UploadIcon className="w-6 h-6" />,
+    title: "Smart Upload",
+    desc: "Drag and drop your assets. we auto optimize formats and sizes",
+  },
+  {
+    icon: <ZapIcon className="w-6 h-6" />,
+    title: "Insant Generation",
+    desc: "optimized models deliver output in seconds with great fidelity",
+  },
+  {
+    icon: <VideoIcon className="w-6 h-6" />,
+    title: "Video Synthesis",
+    desc: "We launch, optimize and continuously improve to drive measurable business growth.",
+  },
 ];
 
 export const plansData = [
-    {
-        id: 'starter',
-        name: 'Starter',
-        price: '$499',
-        desc: 'Best for early-stage startups.',
-        credits: 'One-time',
-        features: [
-            'Project discovery & planning',
-            'UI/UX design',
-            'Basic website development',
-            '1 revision round',
-            'Email support'
-        ]
-    },
-    {
-        id: 'pro',
-        name: 'Growth',
-        price: '$1,499',
-        desc: 'Growing teams and businesses.',
-        credits: 'Monthly',
-        features: [
-            'Everything in Starter',
-            'Advanced UI/UX design',
-            'Custom development',
-            'Performance optimization',
-            'Priority support'
-        ],
-        popular: true
-    },
-    {
-        id: 'ultra',
-        name: 'Scale',
-        price: '$3,999',
-        desc: 'For brands ready to scale fast.',
-        credits: 'Custom',
-        features: [
-            'Everything in Growth',
-            'Dedicated project manager',
-            'Ongoing optimization',
-            'Marketing & growth support',
-            'Chat + Email support'
-        ]
-    }
+  {
+    id: "starter",
+    name: "Starter",
+    price: "$10",
+    desc: "Try platform at no cost",
+    credits: 25,
+    features: [
+      "25 credits",
+      "standard quality",
+      "No Watermark",
+      "slower generation speed",
+      "Email support",
+    ],
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    price: "$29",
+    desc: "Creators & small teams",
+    credits: 80,
+    features: [
+      "80 credits",
+      "HD quality",
+      "No Watermark",
+      "Video Generation",
+      "Priority support",
+    ],
+    popular: true,
+  },
+  {
+    id: "ultra",
+    name: "ultra",
+    price: "$99",
+    desc: "Scale across teams and agencies",
+    credits: 300,
+    features: [
+      "300 credits",
+      "FHD quality",
+      "No Watermark",
+      "Fast generation speed",
+      "Chat + Email support",
+    ],
+  },
 ];
 
 export const faqData = [
-    {
-        question: 'What services does your agency provide?',
-        answer: 'We offer end-to-end digital services including brand strategy, UI/UX design, web and app development and growth-focused marketing solutions.'
-    },
-    {
-        question: 'Do you work with startups or only large companies?',
-        answer: 'We work with startups, growing businesses and established brands. Our process is flexible and tailored to match your goals and scale.'
-    },
-    {
-        question: 'How long does a typical project take?',
-        answer: 'Project timelines vary by scope, but most projects take between 2–6 weeks. We provide a clear timeline after the discovery phase.'
-    },
-    {
-        question: 'Do you offer ongoing support after launch?',
-        answer: 'Yes. We offer maintenance, optimization and growth support packages to ensure your product continues to perform and evolve.'
-    }
+  {
+    question: "How does the AI actually create the reel?",
+    answer:
+      "Magic? Almost. You upload a photo of your model and your product, and our AI stitches them into a high-quality video (UGC-style) with realistic movements and transitions, ready for TikTok or Reels.",
+  },
+  {
+    question: "Do I need professional photos to get a good result?",
+    answer:
+      "Not at all! As long as the lighting is decent and the subject is clear, our AI can handle the rest. Standard smartphone photos usually work best for that authentic UGC vibe.",
+  },
+  {
+    question: "How long does it take to generate my video?",
+    answer:
+      "Most reels are ready in under 60 seconds. We'll notify you the moment the rendering is finished so you can preview and download it immediately.",
+  },
+  {
+    question: "Can I use these videos for paid ads?",
+    answer:
+      "Absolutely. Once you generate and download your reel, you own the rights to use it across Instagram, TikTok, YouTube Shorts, or Facebook Ads.",
+  },
+  {
+    question: "What if the AI output looks a bit... funky?",
+    answer:
+      "AI can sometimes get a little creative! If the first result isn't perfect, you can tweak your inputs and regenerate. We’re constantly updating our models to ensure the most realistic physics and lighting.",
+  },
 ];
 
 export const footerLinks = [
-    {
-        title: "Company",
-        links: [
-            { name: "Home", url: "#" },
-            { name: "Services", url: "#" },
-            { name: "Work", url: "#" },
-            { name: "Contact", url: "#" }
-        ]
-    },
-    {
-        title: "Legal",
-        links: [
-            { name: "Privacy Policy", url: "#" },
-            { name: "Terms of Service", url: "#" }
-        ]
-    },
-    {
-        title: "Connect",
-        links: [
-            { name: "Twitter", url: "#" },
-            { name: "LinkedIn", url: "#" },
-            { name: "GitHub", url: "#" }
-        ]
-    }
+  {
+    title: "Quick Links",
+    links: [
+      { name: "Home", url: "#" },
+      { name: "Features", url: "#" },
+      { name: "Pricing", url: "#" },
+      { name: "FAQ", url: "#" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { name: "Privacy Policy", url: "#" },
+      { name: "Terms of Service", url: "#" },
+    ],
+  },
+  {
+    title: "Connect",
+    links: [
+      { name: "Twitter", url: "#" },
+      { name: "LinkedIn", url: "#" },
+      { name: "GitHub", url: "#" },
+    ],
+  },
 ];
