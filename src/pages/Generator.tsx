@@ -1,6 +1,14 @@
 import React, { useState } from "react";
 import Title from "../components/Title";
 import UploadZone from "../components/UploadZone";
+import {
+  Loader2,
+  RectangleHorizontalIcon,
+  RectangleVerticalIcon,
+  Wand2Icon,
+} from "lucide-react";
+import { PrimaryButton } from "../components/Buttons";
+
 function Generator() {
   //state creating
   const [name, setName] = useState("");
@@ -25,7 +33,7 @@ function Generator() {
       }
     }
   };
-  //handler for form submissions
+  //handler for form submissions..
   const handleGenerate = async (e: React.FormEvent<HTMLFormElement>) => {
     //wil get back here after creating the backend server
     e.preventDefault();
@@ -37,7 +45,7 @@ function Generator() {
           heading="Creating In-context Image"
           description="Upload your model and product images to generate stunning UGC, short-form videos and social media posts"
         />
-        <div className="flex max-sm:flex-col items-start justify-between">
+        <div className="flex gap-20 max-sm:flex-col items-start justify-between">
           {/* lef col */}
           <div className="flex flex-col w-full sm:max-w-60 gap-8 mt-8 mb-12">
             {/* upload zone 1 */}
@@ -56,9 +64,103 @@ function Generator() {
             />
           </div>
           {/* right col */}
-          <div>
-            <p>right col</p>
+          <div className="w-full">
+            <div className="mb-4 text-gray-300">
+              <label htmlFor="name" className="block text-sm mb-4">
+                Project name
+              </label>
+              <input
+                type="text"
+                id="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="name your project"
+                required
+                className="w-full bg-white/3 rounded-lg border-2 p-4 text-sm border-violet-200/10 focus:border-violet-500/50 outline-none transition-all"
+              />
+            </div>
+            {/* havong a duplicate of the first div */}
+            <div className="mb-4 text-gray-300">
+              <label htmlFor="productname" className="block text-sm mb-4">
+                Produt name
+              </label>
+              <input
+                type="text"
+                id="productname"
+                value={productName}
+                onChange={(e) => setProductName(e.target.value)}
+                placeholder="Enter the name of the product"
+                required
+                className="w-full bg-white/3 rounded-lg border-2 p-4 text-sm border-violet-200/10 focus:border-violet-500/50 outline-none transition-all"
+              />
+            </div>
+            {/* another duplicate */}
+            <div className="mb-4 text-gray-300">
+              <label
+                htmlFor="productDescription"
+                className="block text-sm mb-4"
+              >
+                Produt Description{" "}
+                <span className="text-xs text-violet-400">(optional)</span>
+              </label>
+              <textarea
+                rows={4}
+                value={productDescription}
+                onChange={(e) => setProductDescription(e.target.value)}
+                placeholder="Enter the description of the product."
+                id="productDescription"
+                className="w-full bg-white/3 rounded-lg border-2 p-4 text-sm border-violet-200/10 focus:border-violet-500/50 outline-none resize-none transition-all"
+              />
+            </div>
+            {/* aspect ratio */}
+            <div className="mb-4 text-gray-300">
+              <label htmlFor="" className="block text-sm mb-4">
+                Aspect ratio
+              </label>
+              <div className="flex gap-3">
+                <RectangleVerticalIcon
+                  onClick={() => setAspectRatio("9:16")}
+                  className={`p-2.5 size-13 bg-white/6 rounded transition-all ring-2 ring-transparent cursor-pointer ${aspectRatio === "9:16" ? "ring violet-500/50 bg-white/10" : ""}`}
+                />
+                <RectangleHorizontalIcon
+                  onClick={() => setAspectRatio("16:9")}
+                  className={`p-2.5 size-13 bg-white/6 rounded transition-all ring-2 ring-transparent cursor-pointer ${aspectRatio === "16:9" ? "ring violet-500/50 bg-white/10" : ""}`}
+                />
+              </div>
+            </div>
+            {/* text area duplicate */}
+            <div className="mb-4 text-gray-300">
+              <label htmlFor="userPrompt" className="block text-sm mb-4">
+                user prompt
+                <span className="text-xs text-violet-400">(optional)</span>
+              </label>
+              <textarea
+                rows={4}
+                value={userPrompt}
+                onChange={(e) => setUserPrompt(e.target.value)}
+                placeholder="Describe how you want the narration to be"
+                id="userPrompt"
+                className="w-full bg-white/3 rounded-lg border-2 p-4 text-sm border-violet-200/10 focus:border-violet-500/50 outline-none resize-none transition-all"
+              />
+            </div>
           </div>
+        </div>
+        {/* closing submit */}
+        <div className="flex justify-center mt-10">
+          <PrimaryButton
+            disabled={isGenerating}
+            className="px-10 py-3 rounded-md disabled:opacity-70 disabled:cursor-not-allowed"
+          >
+            {isGenerating ? (
+              <>
+                <Loader2 className="size-5 animate-spin" /> Generating...
+              </>
+            ) : (
+              <>
+                <Wand2Icon className="size-5" /> Generate Image
+              </>
+            )}
+          </PrimaryButton>
         </div>
       </form>
     </div>

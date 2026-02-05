@@ -4,3 +4,29 @@ export interface UploadZoneProps {
   onClear: () => void;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
+//declaring the user interface that we will use in the project interface
+export interface User {
+  id?: string;
+  name?: string;
+  email?: string;
+}
+//projcet interface
+export interface Project {
+  id: string;
+  name?: string;
+  userId?: string;
+  user?: User;
+  productName: string;
+  productDescription?: string;
+  userPrompt?: string;
+  aspectRatio: string;
+  targetLength?: number;
+  generatedImage?: string;
+  generatedVideo?: string;
+  isGenerating: boolean;
+  isPublished: boolean;
+  error?: string;
+  createdAt: Date | string;
+  updatedAt: Date | string;
+  uploadedImages: string[];
+}
