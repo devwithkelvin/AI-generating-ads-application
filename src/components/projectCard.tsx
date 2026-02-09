@@ -1,7 +1,14 @@
 import { useNavigate } from "react-router-dom";
 import type { Project } from "../types";
 import { useState } from "react";
-import { Loader2, Loader2Icon } from "lucide-react";
+import {
+  EllipsisIcon,
+  ImageIcon,
+  Loader2Icon,
+  PlaySquareIcon,
+  Share2,
+  Trash2Icon,
+} from "lucide-react";
 
 function ProjectCard({
   gen,
@@ -14,8 +21,20 @@ function ProjectCard({
 }) {
   //navifation
   const navigate = useNavigate();
-  const [openMenu, setOpenMenu] = useState(false);
-
+  const [menuOpen, setMenuOpen] = useState(false);
+  //to handle a delete
+  const handleDelete = async (id: string) => {
+    const confirm = window.confirm(
+      "Are you sure you want to delete this project? ",
+    );
+    if (!confirm) return;
+    //when confirmation is true
+    console.log(id);
+  };
+  //;....
+  const togglePublish = async (projectId: string) => {
+    console.log(projectId);
+  };
   return (
     <div key={gen.id} className="mb-4 break-inside-avoid">
       <div className="bg-white/5 border border-white/10 rounded-xl overflow-x-hidden hover:border-white/20 transition group">
@@ -60,6 +79,66 @@ function ProjectCard({
               </span>
             )}
           </div>
+          {/* actiom menu fpr my generations only */}
+          {!forCommunity && (
+            <div
+              onMouseDownCapture={() => setMenuOpen(true)}
+              onMouseLeave={() => setMenuOpen(false)}
+              className="absolute right-3 top-3 sm:opacity-0 group-hover:opacity-100 transition flex items-center gap-2"
+            >
+              <div className="absolute right-3 top-3">
+                <EllipsisIcon className="ml-auto bg-black/10 rounded-full p-1 size-7" />
+              </div>
+              <div className="flex flex-col items-end w-32 text-sm">
+                <ul
+                  className={`text-xs ${menuOpen ? "block" : "hidden"} overflow-hidden right-0 peer-focus:block hover:block w-40 bg-black/50 backdrop:blur text-white border border-gray-500/50 rounded-lg shadow-md mt-2 py-1 z-10 `}
+                >
+                  {gen.generatedImage && (
+                    <a
+                      href="#"
+                      download
+                      className="flex gap-2 items-center px-4 py-2 hover:bg-black/10 cursor-pointer"
+                    >
+                      <ImageIcon size={14} />
+                      Download Image{" "}
+                    </a>
+                  )}
+                  {gen.generatedVideo && (
+                    <a
+                      href="#"
+                      download
+                      className="flex gap-2 items-center px-4 py-2 hover:bg-black/10 cursor-pointer"
+                    >
+                      <PlaySquareIcon size={14} />
+                      Download Video
+                    </a>
+                  )}
+                  {(gen.generatedVideo || gen.generatedImage) && (
+                    <button
+                      onClick={() =>
+                        navigator.share({
+                          url: gen.generatedVideo || gen.generatedImage,
+                          title: gen.productName,
+                          text: gen.productDescription,
+                        })
+                      }
+                      className="w-full flex gap-2 items-center px-4 py-2 hover:bg-black/10 cursor-pointer"
+                    >
+                      <Share2 size={14} /> Share
+                    </button>
+                  )}
+                  {/* delete button */}
+                  <button
+                    onClick={() => handleDelete(gen.id)}
+                    className="w-full flex gap-2 items-center px-4 py-2 hover:bg-red-950/10 text-red-400 cursor-pointer"
+                  >
+                    <Trash2Icon size={14} /> Delete
+                  </button>
+                </ul>
+              </div>
+            </div>
+          )}
+
           {/* source images uploaded */}
           <div className="absolute right-3 bottom-3">
             <img
@@ -76,7 +155,45 @@ function ProjectCard({
           </div>
         </div>
         {/* details */}
-        <div></div>
+        <div className="p-4">
+          <div className="flex items-start justify-between gap-4">
+            {/* left side div name date */}
+            <div className="flex-1">
+              <h3 className="font-meduim text-lg mb-1">{gen.productName}</h3>
+              <p className="text-sm text-gray-400">
+                created: {new Date(gen.createdAt).toLocaleDateString()}
+              </p>
+              {gen.updatedAt && (
+                <p className="text-xs text-gray-500 mt-1">
+                  created: {new Date(gen.updatedAt).toLocaleDateString()}
+                </p>
+              )}
+            </div>
+            {/* aspect ratio div */}
+            <div className="text-right">
+              <div className="mt-2 flex flex-col items-end gap-1">
+                <span className="text-xs px-2 py-1 bg-white/5 rounded-full">
+                  Aspect:{gen.aspectRatio}
+                </span>
+              </div>
+            </div>
+          </div>
+          {/* product description */}
+          {gen.productDescription && (
+            <div className="mt-3">
+              <p className="text-xs text-gray-400 mb-1">Description</p>
+              <div className="text-sm text-gray-300 bg-white/3 p-2 rounded-md wrap-break-word">
+                {gen.productDescription}
+              </div>
+            </div>
+          )}
+          {/* user prompt */}
+          {gen.userPrompt && (
+            <div className="mt-3">
+              <div className="text-sm text-gray-300">{gen.userPrompt}</div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
