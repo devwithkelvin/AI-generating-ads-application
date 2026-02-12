@@ -9,6 +9,7 @@ import {
   Share2,
   Trash2Icon,
 } from "lucide-react";
+import { GhostButton, PrimaryButton } from "./Buttons";
 
 function ProjectCard({
   gen,
@@ -86,7 +87,7 @@ function ProjectCard({
               onMouseLeave={() => setMenuOpen(false)}
               className="absolute right-3 top-3 sm:opacity-0 group-hover:opacity-100 transition flex items-center gap-2"
             >
-              <div className="absolute right-3 top-3">
+              <div className="absolute  top-3 right-3">
                 <EllipsisIcon className="ml-auto bg-black/10 rounded-full p-1 size-7" />
               </div>
               <div className="flex flex-col items-end w-32 text-sm">
@@ -191,6 +192,27 @@ function ProjectCard({
           {gen.userPrompt && (
             <div className="mt-3">
               <div className="text-sm text-gray-300">{gen.userPrompt}</div>
+            </div>
+          )}
+
+          {/* buttons */}
+          {!forCommunity && (
+            <div className="mt-4 grid grid-cols-2  gap-3">
+              <GhostButton
+                className="text-xs justify-center"
+                onClick={() => {
+                  navigate(`/result/${gen.id}`);
+                  scrollTo(0, 0);
+                }}
+              >
+                View Details
+              </GhostButton>
+              <PrimaryButton
+                className="rounded-md"
+                onClick={() => togglePublish(gen.id)}
+              >
+                {gen.isPublished ? "unpublish" : "publish"}
+              </PrimaryButton>
             </div>
           )}
         </div>
